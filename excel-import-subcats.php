@@ -1,8 +1,8 @@
 <?php
 /**
- * Plugin Name: Excel Import Subcats
- * Description: Импорт ACF subcat-полей (множественные выборы) из XLSX/CSV. Первая колонка — url (slug категории), остальные — имена полей.
- * Version: 1.1.0
+ * Plugin Name: Excel Import (Subcats + Categories)
+ * Description: Импорт категорий и subcat-полей из XLSX/CSV. Два режима: создание/обновление категорий (name, slug, parent, h1, SEO) и импорт ACF subcat-полей по slug.
+ * Version: 1.2.0
  * Author: Gild
  * License: GPL v2 or later
  * Requires at least: 5.0
@@ -12,6 +12,8 @@
 if (!defined('ABSPATH')) {
     exit;
 }
+
+require_once __DIR__ . '/category-importer.php';
 
 class Custom_Plugins_Import_Subcats {
 
@@ -142,3 +144,4 @@ class Custom_Plugins_Import_Subcats {
 }
 
 new Custom_Plugins_Import_Subcats();
+new Excel_Import_Categories();
